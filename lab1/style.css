@@ -1,0 +1,170 @@
+﻿@font-face {
+  font-family: Garamond;
+  src: url("garamond.ttf") format("truetype");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: #191919;
+  font: 16px/1.4 "Segoe UI", sans-serif;
+}
+
+.wrap {
+  width: min(1296px, 92%);
+  margin-inline: auto;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+header, footer { background: #191919; color: white; }
+
+header .wrap, nav, .title, .title a, ul, li, .links {
+  display: flex;
+  align-items: center;
+}
+
+header .wrap, .title {
+  justify-content: space-between;
+  gap: 24px;
+}
+
+header .wrap { min-height: 104px; padding-block: 24px; }
+
+.brand {
+  font: 700 13px/1.4 Garamond, serif;
+  text-transform: uppercase;
+}
+
+nav {
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  font-weight: 700;
+}
+
+nav > * + *::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 22px 3px 0;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+main { padding-block: 80px 120px; }
+.title { margin-bottom: 60px; }
+h1, h2, h3, .date, .title a {
+  margin: 0;
+  font: 700 32px/1.15 Garamond, serif;
+}
+
+h1, #tour-title { font-size: 48px; }
+.title a, footer h2 { font-size: 24px; }
+.title a { gap: 30px; }
+.title svg { width: 40px; height: 40px; fill: #00b093; }
+
+#excursions { margin-top: 64px; scroll-margin-top: 32px; }
+#tickets, #excursions { display: grid; gap: 40px; }
+
+article {
+  display: grid;
+  grid-template-columns: 80px minmax(200px, 320px) 1fr auto;
+  align-items: center;
+  gap: clamp(24px, 4.5vw, 62px);
+  padding: 32px clamp(24px, 4vw, 60px);
+  background: #f3f3f3;
+  border-radius: 16px;
+  color: #505050;
+}
+
+.date { text-align: center; font-size: 28px; }
+.date b { display: block; font-size: 64px; line-height: 1; }
+.poster { width: 100%; min-width: 0; object-fit: cover; background: #b3b3b3; aspect-ratio: 4/3; border-radius: 12px; }
+article h2, article h3 { color: #191919; }
+p { margin: 20px 0 40px; }
+ul { padding: 0; margin: 0; gap: 16px 30px; flex-wrap: wrap; }
+li { gap: 20px; }
+li svg { width: 32px; height: 32px; fill: #b3b3b3; }
+
+.ticket {
+  background: #00b093;
+  color: white;
+  padding: 14px 30px;
+  border-radius: 40px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ticket:hover, .ticket:focus-visible { background: #007965; text-decoration: none; }
+
+footer .wrap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 60px 24px;
+  padding-top: 60px;
+}
+
+footer .brand { margin-top: 10px; align-self: start; }
+footer h2 { margin-bottom: 32px; }
+.links { flex-wrap: wrap; gap: 24px; }
+address { display: grid; gap: 24px; font-style: normal; }
+small {
+  grid-column: 1/-1;
+  text-align: center;
+  border-top: 1px solid #939393;
+  padding-block: 32px;
+  color: #aaa;
+  font-size: 16px;
+}
+
+@media (max-width: 1190px) {
+  header .wrap { flex-direction: column; }
+  nav { justify-content: center; }
+  article { grid-template-columns: 76px 26% 1fr auto; gap: 24px; }
+  li { gap: 8px; }
+  ul { column-gap: 16px; }
+}
+
+@media (max-width: 960px) {
+  article { grid-template-columns: 76px 30% 1fr; }
+  .date, .poster { grid-row: span 2; }
+  .ticket { grid-column: 3; justify-self: start; }
+  p { margin: 12px 0 20px; }
+  footer .wrap { grid-template-columns: 1fr 1fr; gap: 32px; }
+  footer .brand { grid-column: 1/-1; }
+}
+
+@media (max-width: 720px) {
+  nav { font-size: 14px; gap: 12px 18px; }
+  nav > * + *::before { display: none; }
+  .brand { text-align: center; font-size: 12px; }
+  main { padding-block: 40px 64px; }
+  .title { margin-bottom: 32px; gap: 8px; }
+  h1, #tour-title { font-size: 34px; }
+  .title a { gap: 8px; font-size: 17px; }
+  .title svg { width: 26px; height: 26px; }
+  #tickets, #excursions { gap: 24px; }
+  article { grid-template-columns: 1fr; padding: 20px; gap: 18px; position: relative; }
+  .poster, .date { grid-row: auto; }
+  .date {
+    position: absolute;
+    top: 32px;
+    left: 32px;
+    background: #00b093;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 18px;
+  }
+  .date b { font-size: 32px; }
+  h2 { font-size: 26px; }
+  .ticket { grid-column: auto; justify-self: stretch; }
+  li svg { width: 24px; height: 24px; }
+  footer .wrap { grid-template-columns: 1fr; padding-top: 32px; }
+  footer h2 { margin-bottom: 16px; }
+  address { gap: 12px; }
+}

@@ -1,0 +1,51 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мой дашборд</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="state.js"></script>
+  <script defer src="widgets.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="drag.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap row">
+      <strong><i class="logo" aria-hidden="true"></i>Дашборд</strong>
+      <button id="theme" aria-pressed="false">Тёмная тема</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="row toolbar">
+      <h1>Мои виджеты <output id="count" aria-label="Количество виджетов"></output></h1>
+      <div class="actions">
+        <button id="reset">Сбросить дашборд</button>
+        <button class="primary" id="add">＋ Добавить виджет</button>
+      </div>
+    </div>
+    <section id="board" aria-label="Виджеты"></section>
+    <section id="empty">
+      <div class="preview" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <h2>Здесь пока пусто</h2>
+      <p>Начните с заметки, счётчика, списка задач или графика.</p>
+      <button class="primary" id="first">＋ Добавить первый виджет</button>
+    </section>
+  </main>
+  <dialog aria-labelledby="heading">
+    <form id="editor">
+      <div class="row">
+        <h2 id="heading"></h2>
+        <button type="button" class="icon" id="close" aria-label="Закрыть">×</button>
+      </div>
+      <div id="fields"></div>
+      <div class="actions">
+        <button type="button" id="cancel">Отмена</button>
+        <button class="primary" id="submit">Добавить</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
